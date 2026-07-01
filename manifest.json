@@ -1,0 +1,33 @@
+{
+  "name": "unifiedpublicdatabaselookupagent",
+  "display_name": "UnifiedPublicDatabaseLookupAgent",
+  "description": "MCP router for provenance-first public database lookups across biomedical, chemistry, materials, literature, regulatory, patent, and scientific data APIs.",
+  "version": "0.1.0",
+  "entry_point": "unifiedpublicdatabaselookupagent",
+  "repository": "https://github.com/BaranziniLab/UnifiedPublicDatabaseLookupAgent",
+  "license": "Apache-2.0",
+  "tools_count": 6,
+  "env_vars": [
+    {
+      "key": "PUBLIC_DB_CONTACT_EMAIL",
+      "required": false,
+      "auto_propagate": true,
+      "description": "Contact email for public APIs that request polite identification",
+      "secret": false
+    },
+    {
+      "key": "UNIFIED_PUBLIC_DB_LOG_LEVEL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "INFO",
+      "description": "Logging level",
+      "secret": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "unified-public-database-lookup",
+      "description": "Use UnifiedPublicDatabaseLookupAgent for unified public scientific database lookup workflows with guarded API access."
+    }
+  ]
+}
