@@ -1,9 +1,5 @@
-"""Command-line entry point for UnifiedPublicDatabaseLookupAgent."""
+"""Command line entry point for Public Bio Databases (the manifest's entry_point)."""
 
-from __future__ import annotations
+from unifiedpublicdatabaselookupagent.server import main
 
-from .server import main as server_main
-
-
-def main() -> None:
-    server_main()
+__all__ = ["main"]

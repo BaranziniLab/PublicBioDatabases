@@ -1,26 +1,34 @@
 ---
 name: unified-public-database-lookup
-description: Use UnifiedPublicDatabaseLookupAgent for unified public scientific database lookup workflows, source provenance, and guarded API/tool access.
-license: Apache-2.0
-user-invocable: true
+description: "How to call Public Bio Databases' tools to look up genes, proteins, sequences and variants."
 ---
 
-# UnifiedPublicDatabaseLookupAgent
+# Calling Public Bio Databases
 
-Use this skill when work needs unified public scientific database lookup rather than prompt-only reasoning.
+This skill says how to call the Public Bio Databases extension's tools. For the method itself, use the BAAM skill `database-access`.
 
-## Workflow
+## Tools
 
-1. Call `get_unifiedpublicdatabaselookupagent_status` to confirm configured environment variables, targets, and Apache-2.0 license metadata.
-2. Call `list_unifiedpublicdatabaselookupagent_api_targets` before using any API target name.
-3. Prefer read-only `GET`, `HEAD`, or `OPTIONS` API calls. For mutation-capable methods, require explicit user approval and pass `allow_mutation=true`.
-4. Preserve returned identifiers, URLs, timestamps, accessions, DOIs, job IDs, or status fields in the final answer.
-5. Use `summarize_unifiedpublicdatabaselookupagent_resource` for exported JSON payloads before drawing conclusions.
-6. Do not run local commands unless the user approves the exact command and `allow_execute=true` is supplied.
+- `publicdb_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `publicdb_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
 
-## Guardrails
+## Targets
 
-- Treat credentials as secrets; never print API keys or tokens.
-- Distinguish API-reported facts from inference.
-- Keep wet-lab, clinical, regulatory, and compute-impacting actions as plans until the user explicitly approves them.
-- When an API result is incomplete or unauthenticated, say so clearly.
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `ncbi` | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils` | none | GET `/*.fcgi` | none |
+| `blast` | `https://blast.ncbi.nlm.nih.gov/blast` | none | GET `/Blast.cgi` | none |
+| `uniprot` | `https://rest.uniprot.org` | none | GET `/**` | none |
+| `ensembl` | `https://rest.ensembl.org` | none | GET `/**`, POST `/lookup/id`, POST `/lookup/symbol/*`, POST `/sequence/id`, POST `/vep/*/region`, POST `/vep/*/id`, POST `/vep/*/hgvs` | none |
+| `clinpgx` | `https://api.clinpgx.org/v1` | none | GET `/**` | none |
+
+## Rules
+
+- Call `publicdb_status` first. It shows which targets are configured and which
+  settings are missing, without showing any value.
+- Pass `path` relative to the target's base URL, for example `/esearch.fcgi`. Put
+  query values in `query`, not in the path.
+- A full URL is accepted only on the target's own host. The extension refuses any
+  other host, so do not try to reach other services through it.
+- Never put a credential in a tool argument. The extension attaches it.
+- This extension is read only: it has no write tool.

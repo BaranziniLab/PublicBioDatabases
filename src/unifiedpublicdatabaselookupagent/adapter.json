@@ -1,0 +1,84 @@
+{
+  "kit_spec": 1,
+  "service": "publicdb",
+  "service_title": "public sequence and annotation databases",
+  "kind": "adapter",
+  "log_level_env": "UNIFIED_PUBLIC_DB_LOG_LEVEL",
+  "instructions": "Public Bio Databases is read only and needs no key. It reaches NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Literature search belongs to LiteratureAgent and chemistry to ChemoinformaticsAgent. Cite the database and record id for every fact.",
+  "targets": [
+    {
+      "name": "ncbi",
+      "title": "NCBI E-utilities (Gene, Protein, Nucleotide, ClinVar, dbSNP, PubMed)",
+      "base_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+      "env_query": [
+        {
+          "param": "email",
+          "env": "PUBLIC_DB_CONTACT_EMAIL"
+        }
+      ],
+      "get_routes": [
+        "/*.fcgi"
+      ],
+      "examples": [
+        "/esearch.fcgi",
+        "/esummary.fcgi",
+        "/efetch.fcgi"
+      ]
+    },
+    {
+      "name": "blast",
+      "title": "NCBI BLAST URL API",
+      "base_url": "https://blast.ncbi.nlm.nih.gov/blast",
+      "get_routes": [
+        "/Blast.cgi"
+      ],
+      "max_response_bytes": 5000000,
+      "examples": [
+        "/Blast.cgi"
+      ]
+    },
+    {
+      "name": "uniprot",
+      "title": "UniProt REST API",
+      "base_url": "https://rest.uniprot.org",
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/uniprotkb/search"
+      ]
+    },
+    {
+      "name": "ensembl",
+      "title": "Ensembl REST API",
+      "base_url": "https://rest.ensembl.org",
+      "get_routes": [
+        "/**"
+      ],
+      "read_post_routes": [
+        "/lookup/id",
+        "/lookup/symbol/*",
+        "/sequence/id",
+        "/vep/*/region",
+        "/vep/*/id",
+        "/vep/*/hgvs"
+      ],
+      "examples": [
+        "/lookup/symbol/homo_sapiens/BRCA2"
+      ]
+    },
+    {
+      "name": "clinpgx",
+      "title": "ClinPGx (formerly PharmGKB)",
+      "base_url": "https://api.clinpgx.org/v1",
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/data/gene/PA128"
+      ]
+    }
+  ],
+  "id": "unifiedpublicdatabaselookupagent",
+  "display_name": "Public Bio Databases"
+}

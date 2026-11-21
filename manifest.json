@@ -1,18 +1,18 @@
 {
   "name": "unifiedpublicdatabaselookupagent",
-  "display_name": "UnifiedPublicDatabaseLookupAgent",
-  "description": "MCP router for provenance-first public database lookups across biomedical, chemistry, materials, literature, regulatory, patent, and scientific data APIs.",
-  "version": "0.1.0",
+  "display_name": "Public Bio Databases",
+  "description": "Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Read only, no key needed. Replaces NCBIAgent.",
+  "version": "0.2.0",
   "entry_point": "unifiedpublicdatabaselookupagent",
   "repository": "https://github.com/BaranziniLab/UnifiedPublicDatabaseLookupAgent",
   "license": "Apache-2.0",
-  "tools_count": 6,
+  "tools_count": 2,
   "env_vars": [
     {
       "key": "PUBLIC_DB_CONTACT_EMAIL",
       "required": false,
       "auto_propagate": true,
-      "description": "Contact email for public APIs that request polite identification",
+      "description": "Contact email sent to NCBI, which asks callers to identify themselves",
       "secret": false
     },
     {
@@ -27,7 +27,7 @@
   "skills": [
     {
       "name": "unified-public-database-lookup",
-      "description": "Use UnifiedPublicDatabaseLookupAgent for unified public scientific database lookup workflows with guarded API access."
+      "description": "How to call Public Bio Databases' tools to look up genes, proteins, sequences and variants."
     }
   ]
 }
