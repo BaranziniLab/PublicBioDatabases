@@ -1,0 +1,161 @@
+{
+  "kit_provenance": 1,
+  "copyright": "Copyright 2026 Baranzini Lab, University of California, San Francisco",
+  "source": {
+    "origin": "in-house",
+    "upstreams": [
+      {
+        "kind": "package",
+        "repo": "PrefectHQ/fastmcp",
+        "display": "FastMCP",
+        "url": "https://github.com/PrefectHQ/fastmcp",
+        "path": null,
+        "commit": null,
+        "version": "4.2.3",
+        "licence": "Apache-2.0",
+        "copyright": null,
+        "copyright_note": "its LICENSE (the wheel's, read at 4.2.3 and 4.2.4, the same text) is the Apache License 2.0 with no holder named; credit is the authors its pyproject.toml lists and Prefect, which its README names as the team that builds it",
+        "credit": "Jeremiah Lowin, Nate Nowack and Prefect",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP server framework the adapter runs on",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "encode/httpx",
+        "display": "HTTPX",
+        "url": "https://github.com/encode/httpx",
+        "path": null,
+        "commit": null,
+        "version": "0.28.1",
+        "licence": "BSD-3-Clause",
+        "copyright": "Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).",
+        "copyright_note": "licence read at 0.28.1, the wheel's LICENSE.md",
+        "credit": "Encode OSS Ltd",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the HTTP client the kit's safe_http sends every request with",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "pydantic/pydantic",
+        "display": "Pydantic",
+        "url": "https://github.com/pydantic/pydantic",
+        "path": null,
+        "commit": null,
+        "version": "2.13.4",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.",
+        "copyright_note": "licence read at 2.13.4, the wheel's LICENSE",
+        "credit": "Pydantic Services Inc. and individual contributors",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the schemas of the tools' arguments",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "modelcontextprotocol/python-sdk",
+        "display": "MCP Python SDK",
+        "name": "mcp",
+        "url": "https://github.com/modelcontextprotocol/python-sdk",
+        "path": null,
+        "commit": null,
+        "version": "2.3.0",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2024 Anthropic, PBC",
+        "copyright_note": "licence read at 2.3.0, the wheel's LICENSE (the PyPI package is mcp); its package metadata names Model Context Protocol a Series of LF Projects, LLC. as author",
+        "credit": "Anthropic, PBC",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP types (mcp.types) the kit's tools return and annotate; FastMCP installs it",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      }
+    ],
+    "ideas_from": [],
+    "data_and_services": [
+      {
+        "kind": "service",
+        "name": "NCBI E-utilities (Gene, Protein, Nucleotide, ClinVar, dbSNP, PubMed)",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+        "terms": "NLM does not claim the copyright on the abstracts in PubMed, though journal publishers or authors may, and NCBI places no restrictions on the molecular data it holds, though submitters may claim rights in theirs; scripts are to send E-utilities requests to eutils.ncbi.nlm.nih.gov, make no more than 3 requests a second, pass the tool and email parameters, run any series of more than 100 requests at weekends or between 9 pm and 5 am Eastern Time on weekdays, and make NCBI's disclaimer and copyright notice evident to their users (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27)",
+        "credit": "National Center for Biotechnology Information, US National Library of Medicine",
+        "cite": null,
+        "how": "read at run time through publicdb_get (GET), a target of the adapter.json at v0.2.0 (7614afd)"
+      },
+      {
+        "kind": "service",
+        "name": "NCBI BLAST URL API",
+        "url": "https://blast.ncbi.nlm.nih.gov/blast",
+        "terms": "BLAST is public domain software, and NCBI places no restrictions on the molecular data it holds, though submitters may claim rights in theirs; the shared BLAST servers ask API users to call at most once every 10 seconds, poll one search at most once a minute, send the email and tool parameters, and run more than 50 searches at night or at weekends (BLAST developer page, https://blast.ncbi.nlm.nih.gov/doc/blast-help/developerinfo.html, and the NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27)",
+        "credit": "National Center for Biotechnology Information, US National Library of Medicine",
+        "cite": null,
+        "how": "read at run time through publicdb_get (GET), a target of the adapter.json at v0.2.0 (7614afd)"
+      },
+      {
+        "kind": "service",
+        "name": "UniProt REST API",
+        "url": "https://rest.uniprot.org",
+        "terms": "CC BY 4.0 for all copyrightable parts of UniProt's databases; UniProt gives no warranty, some data may be covered by patents or other rights, and medical and genetic information is for research, education and information only (UniProt's License & disclaimer page, https://www.uniprot.org/help/license, last modified 2024-12-18, read 2026-11-29)",
+        "credit": "UniProt Consortium",
+        "cite": "The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Research 53, D609-D617 (2025). doi:10.1093/nar/gkae1010",
+        "how": "read at run time through publicdb_get (GET), a target of the adapter.json at v0.2.0 (7614afd)"
+      },
+      {
+        "kind": "service",
+        "name": "Ensembl REST API",
+        "url": "https://rest.ensembl.org",
+        "terms": "Ensembl imposes no restrictions on access to or use of its data and software; some included data and software may carry third-party constraints, which users must establish and follow (Ensembl disclaimer, https://www.ensembl.org/info/about/legal/disclaimer.html, read 2026-11-27)",
+        "credit": "EMBL-EBI (Ensembl)",
+        "cite": null,
+        "how": "read at run time through publicdb_get (GET, and POST on the routes it declares as reads), a target of the adapter.json at v0.2.0 (7614afd)"
+      },
+      {
+        "kind": "service",
+        "name": "ClinPGx (formerly PharmGKB)",
+        "url": "https://api.clinpgx.org/v1",
+        "terms": "PharmGKB's own domain now redirects to ClinPGx and the former terms pages are gone; the successor data-usage policy (read from the live page's JS bundle) states ClinPGx data is CC BY-SA 4.0. Verified 2026-09-28 against the same page CPIC was, since both routes lead to one policy; terms: https://www.clinpgx.org/page/dataUsagePolicy (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-28)",
+        "credit": "ClinPGx (formerly PharmGKB)",
+        "cite": null,
+        "how": "read at run time through publicdb_get (GET), a target of the adapter.json at v0.2.0 (7614afd)"
+      }
+    ],
+    "references": [],
+    "refused_sources": [],
+    "changes": null,
+    "built_with": "brxt-adapter-kit 1.1.0"
+  },
+  "contributors": [
+    {
+      "name": "Wanjun Gu",
+      "affiliation": "Baranzini Lab, UCSF",
+      "role": "author"
+    }
+  ]
+}
