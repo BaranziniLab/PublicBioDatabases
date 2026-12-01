@@ -2,7 +2,7 @@
   "name": "unifiedpublicdatabaselookupagent",
   "display_name": "Public Bio Databases",
   "description": "Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Read only, no key needed. Replaces NCBIAgent.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "unifiedpublicdatabaselookupagent",
   "repository": "https://github.com/BaranziniLab/UnifiedPublicDatabaseLookupAgent",
   "license": "Apache-2.0",
@@ -29,5 +29,10 @@
       "name": "unified-public-database-lookup",
       "description": "How to call Public Bio Databases' tools to look up genes, proteins, sequences and variants."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }

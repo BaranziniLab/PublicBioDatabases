@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "unifiedpublicdatabaselookupagent"
-version = "0.2.0"
+version = "0.2.1"
 description = "Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Read only, no key needed. Replaces NCBIAgent."
 readme = "README.md"
 license = {text = "Apache-2.0"}
