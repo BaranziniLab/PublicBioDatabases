@@ -1,8 +1,10 @@
 # Public Bio Databases
 
-Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Read only, no key needed. Replaces NCBIAgent.
+A Biorouter extension for NCBI, UniProt, Ensembl and ClinPGx public databases.
 
-Current version: **0.2.1**
+Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E-utilities and BLAST, UniProt, Ensembl and ClinPGx. Read only, no key needed. Replaces the earlier NCBI extension.
+
+Current version: **0.2.2**
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 1.1.0. Install it from BAAM in Biorouter, or from a file:
