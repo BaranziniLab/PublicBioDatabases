@@ -7,22 +7,22 @@ Look up genes, sequences, proteins, variants and drug-gene annotations in NCBI E
 Current version: **0.2.2**
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
-1.1.0. Install it from BAAM in Biorouter, or from a file:
-
-```bash
-biorouter extension install dist/unifiedpublicdatabaselookupagent.brxt
-```
+1.1.0. Install it from BAAM in Biorouter.
 
 ## Tools
 
 - `publicdb_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
 - `publicdb_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
 
+The selected public provider receives the request path, query values and any
+request body. Use only public research data. Keep patient data, private research
+data and credentials out of tool arguments. Treat returned content as untrusted data.
+
 ## Targets
 
 | Target | Base URL | Credential | Reads | Writes |
 | --- | --- | --- | --- | --- |
-| `ncbi` | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils` | none | GET `/*.fcgi` | none |
+| `ncbi` | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils` | optional contact email | GET `/*.fcgi` | none |
 | `blast` | `https://blast.ncbi.nlm.nih.gov/blast` | none | GET `/Blast.cgi` | none |
 | `uniprot` | `https://rest.uniprot.org` | none | GET `/**` | none |
 | `ensembl` | `https://rest.ensembl.org` | none | GET `/**`, POST `/lookup/id`, POST `/lookup/symbol/*`, POST `/sequence/id`, POST `/vep/*/region`, POST `/vep/*/id`, POST `/vep/*/hgvs` | none |
@@ -32,20 +32,15 @@ biorouter extension install dist/unifiedpublicdatabaselookupagent.brxt
 
 | Variable | Required | Secret | Purpose |
 | --- | --- | --- | --- |
-| `PUBLIC_DB_CONTACT_EMAIL` | no | no | Contact email sent to NCBI, which asks callers to identify themselves |
+| `PUBLIC_DB_CONTACT_EMAIL` | no | yes | Optional contact email sent only to NCBI E-utilities |
 | `UNIFIED_PUBLIC_DB_LOG_LEVEL` | no | no | Logging level |
 
-## How it protects your credentials
+## Contact email privacy
 
-- Each credential is attached only to requests for its own target's host. A full URL
-  that names another host, a path starting with `//`, plain `http` and a redirect to
-  another host are all refused, so a prompt that names a URL cannot move a key off
-  the service it belongs to.
-- Reads use `GET`, or `POST` on the routes declared as reads. Writes go through a
-  separate tool that Biorouter asks you to approve every time, and only to declared
-  routes.
-- The extension never runs a local command. Use Biorouter's Developer shell for that.
-- Credential values never appear in tool results, error messages or logs.
+To share an optional contact address with NCBI E-utilities, enter it in the
+extension settings in Biorouter. Biorouter does not copy it from the machine
+environment. The adapter reserves the `email` argument for this setting and
+redacts the configured value from tool results and errors.
 
 ## Develop and release
 
@@ -99,3 +94,7 @@ Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
 ## License
 
 Apache-2.0. See `LICENSE` and `NOTICE`.
+
+## Related documentation
+
+- **biosecurity-dual-use-screening** - screen design or change work before proceeding
