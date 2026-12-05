@@ -47,6 +47,8 @@ jobs:
           assert archived["repository"] == repository
           print("Source, lock, and retained archive identity checks passed")
           PY
+      - name: Check contact credential redaction offline
+        run: python3 -I -S -B tests/test_contact_privacy.py -v
   test:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_dependency_checks }}
     strategy:

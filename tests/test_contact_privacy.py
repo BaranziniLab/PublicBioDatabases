@@ -1,8 +1,12 @@
 """Check that the optional contact address uses the kit's redaction path."""
 
 import json
+import sys
 import unittest
 from pathlib import Path
+from types import ModuleType
+from unittest.mock import patch
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,3 +37,34 @@ class ContactPrivacy(unittest.TestCase):
         )])
         for target in targets:
             self.assertNotIn(ENV, [entry["env"] for entry in target.get("env_query", [])])
+
+
+    def test_configured_contact_is_redacted_from_text(self):
+        targets = json.loads(ADAPTER.read_text(encoding="utf-8"))["targets"]
+        configured = next(target for target in targets if target["name"] == "ncbi")
+        settings = configured.get("credential")
+        sentinel = "fixture+privacy@example.invalid"
+
+        # Import the shared helper in isolation with no HTTP implementation.
+        with (
+            patch.object(sys, "path", [str(ADAPTER.parent), *sys.path]),
+            patch.dict(sys.modules, {"httpx": ModuleType("httpx")}),
+        ):
+            from _kit.safe_http import Credential, SafeHttpClient, Target
+
+            target = Target(
+                name="fixture",
+                base_url="https://fixture.invalid",
+                credential=Credential(**settings) if settings else None,
+                get_routes=(),
+            )
+            client = SafeHttpClient([target], user_agent="privacy-test", environ={ENV: sentinel})
+            sample = f"raw={sentinel} encoded={quote(sentinel, safe='')} public=visible"
+            self.assertEqual(
+                client.redact(sample),
+                "raw=[REDACTED] encoded=[REDACTED] public=visible",
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
