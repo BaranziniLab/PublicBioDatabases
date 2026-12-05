@@ -94,3 +94,7 @@ Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
 ## License
 
 Apache-2.0. See `LICENSE` and `NOTICE`.
+
+## Related documentation
+
+- **biosecurity-dual-use-screening** - screen design or change work before proceeding

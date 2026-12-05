@@ -7,6 +7,10 @@ description: "How to call Public Bio Databases' tools to look up genes, proteins
 
 This skill says how to call the Public Bio Databases extension's tools. For the method itself, use the BAAM skill `database-access`.
 
+Before designing or changing anything that could cause serious harm, or when you cannot tell, run `biosecurity-dual-use-screening` first and continue only if it clears the work. This skill is for research use only.
+
+Apply the screening skill's caller rules to the full request before any database call. Pause the lookup if the required screen is unavailable.
+
 ## Tools
 
 - `publicdb_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
