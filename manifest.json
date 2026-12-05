@@ -11,9 +11,9 @@
     {
       "key": "PUBLIC_DB_CONTACT_EMAIL",
       "required": false,
-      "auto_propagate": true,
-      "description": "Contact email sent to NCBI, which asks callers to identify themselves",
-      "secret": false
+      "auto_propagate": false,
+      "description": "Optional contact email sent to NCBI E-utilities when configured in Biorouter",
+      "secret": true
     },
     {
       "key": "UNIFIED_PUBLIC_DB_LOG_LEVEL",
