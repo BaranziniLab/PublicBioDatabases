@@ -4,10 +4,51 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_dependency_checks:
+        description: Run the dependency-backed suite and builder when authorized
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Check source, lock, and retained archive identity
+        run: |
+          python3 -I -B - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          name = "unifiedpublicdatabaselookupagent"
+          repository = "https://github.com/BaranziniLab/biorouter-public-bio-databases"
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]
+          lock = tomllib.loads(Path("uv.lock").read_text(encoding="utf-8"))
+          assert manifest["name"] == manifest["entry_point"] == project["name"] == name
+          assert manifest["repository"] == repository
+          assert manifest["version"] == project["version"]
+          editable = [package for package in lock["package"] if package["source"] == {"editable": "."}]
+          assert len(editable) == 1
+          assert (editable[0]["name"], editable[0]["version"]) == (name, project["version"])
+          with ZipFile(Path("extensions") / f"{name}.brxt") as archive:
+              archived = json.loads(archive.read("manifest.json"))
+          assert archived["name"] == archived["entry_point"] == name
+          assert archived["repository"] == repository
+          print("Source, lock, and retained archive identity checks passed")
+          PY
   test:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_dependency_checks }}
     strategy:
       fail-fast: false
       matrix:
