@@ -56,7 +56,7 @@ class ContactPrivacy(unittest.TestCase):
                 name="fixture",
                 base_url="https://fixture.invalid",
                 credential=Credential(**settings) if settings else None,
-                get_routes=(),
+                get_routes=("/fixture",),
             )
             client = SafeHttpClient([target], user_agent="privacy-test", environ={ENV: sentinel})
             sample = f"raw={sentinel} encoded={quote(sentinel, safe='')} public=visible"
